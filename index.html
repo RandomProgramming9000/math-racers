@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Math racers</title>
+<meta name="claude:search" content="A touch-friendly math racing game for grades 1 to 5. Players choose a racer and solve problems on grid paper with a finger or stylus to win a race, then earn jigsaw puzzle pieces. A page for grown-ups shows progress and sets the grade and level for each exercise. Bright yellow with checkered flags and cartoon racers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d56c9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+<header>
+  <h1>Math racers</h1>
+  <nav id="nav" aria-label="Screens">
+    <button data-go="home">Play</button>
+    <button data-go="puzzles">Puzzles</button>
+    <button data-go="adults">For grown-ups</button>
+    <button id="install" hidden>Install</button>
+  </nav>
+</header>
+<div class="flag"></div>
+
+<main id="home">
+  <section class="left" aria-label="Exercise">
+    <h2>Choose an exercise</h2>
+    <div id="picks"></div>
+  </section>
+  <section class="garage" aria-label="Racer">
+    <div id="stage"></div>
+    <div class="wheel"><div id="racers" aria-label="Choose a racer"></div><div id="colors" aria-label="Choose a color"></div></div>
+    <div class="go"><button class="big" id="race">Start race</button><button class="alt" id="practice">Just practice</button></div>
+  </section>
+</main>
+
+<div id="track" aria-hidden="true"></div>
+<main id="play">
+  <section class="desk" aria-label="Problem and scratch pad">
+    <div id="tools">
+      <button id="leave">Leave</button>
+      <button class="ink" data-ink="#1d56c9" style="--c:#1d56c9" aria-label="Blue pencil"><i></i></button>
+      <button class="ink" data-ink="#d8322a" style="--c:#d8322a" aria-label="Red pencil"><i></i></button>
+      <button class="ink" data-ink="#1c8a4a" style="--c:#1c8a4a" aria-label="Green pencil"><i></i></button>
+      <button data-ink="erase">Eraser</button>
+      <button id="undo">Undo</button>
+      <button id="clear">Clear</button>
+      <button class="alt" id="help">Tip</button>
+      <button class="alt" id="fresh">New problem</button>
+      <span id="level"></span>
+    </div>
+    <div class="paper"><div id="problem"></div><canvas id="pad" aria-label="Scratch pad: write here with a finger or stylus"></canvas></div>
+    <section id="tip" hidden aria-live="polite"></section>
+  </section>
+  <aside aria-label="Your answer">
+    <div class="coach" id="coach">
+      <svg viewBox="0 0 58 92" aria-hidden="true">
+        <path d="M10 28 29 2l19 26z" fill="#f6d3a4"/><path d="M29 2l19 26H36z" fill="#e0b27a"/><path d="M22 12 29 2l7 10q-7 4-14 0z" fill="#1c2233"/>
+        <path d="M10 28q5-5 9.500 0 5-5 9.500 0 5-5 9.500 0 5-5 9.500 0v44H10z" fill="#d8322a"/><path d="M38.500 28q5-5 9.500 0v44h-9.500z" fill="#a9211b"/>
+        <path d="M10 72h38v7H10z" fill="#c4ccd8"/><path d="M38 72h10v7H38z" fill="#98a3b5"/><path d="M10 79h38v4q0 8-8 8H18q-8 0-8-8z" fill="#ff9fb0"/>
+        <circle cx="21" cy="44" r="6.500" fill="#fff"/><circle cx="37" cy="44" r="6.500" fill="#fff"/><circle cx="22" cy="45" r="3" fill="#1c2233"/><circle cx="36" cy="45" r="3" fill="#1c2233"/>
+        <path class="grin" d="M20 55q9 12 18 0z" fill="#fff"/><circle class="oh" cx="29" cy="59" r="4" fill="#fff"/>
+      </svg>
+      <p id="say" aria-live="polite"></p>
+    </div>
+    <div id="answers"></div>
+    <div class="keys" id="keys"></div>
+    <button class="big" id="check">Check</button>
+  </aside>
+</main>
+
+<main id="puzzles">
+  <section id="gallery">
+    <div class="head"><h2>Your puzzles</h2><p id="pNote"></p></div>
+    <div id="cards"></div>
+  </section>
+  <section id="board" hidden>
+    <div class="head"><h2 id="bTitle"></h2><p id="bNote" aria-live="polite"></p><button id="bBack">All puzzles</button><button class="alt" id="bRace"></button></div>
+    <div id="table"></div>
+    <p id="bStar"></p>
+  </section>
+</main>
+
+<main id="adults">
+  <h2>Progress</h2>
+  <div id="sums"></div>
+  <div class="two">
+    <section><h3>Problems finished each day</h3><div id="days"></div><p id="daysNote"></p></section>
+    <section><h3>Needs more practice</h3><div id="weak"></div><h3>Missed lately</h3><div id="missed"></div></section>
+  </div>
+  <section><h3>Results by exercise</h3><div id="skillRows"></div></section>
+  <section><h3>Difficulty</h3>
+    <p>Set every exercise to one grade, or choose for each one below. “Adjust for me” gets harder after four in a row right first try, and easier after two hard problems in a row.</p>
+    <div id="grades"></div><div id="sets"></div><p id="setNote" aria-live="polite"></p>
+    <p>The star piece of each puzzle needs level 3 problems, so an exercise held at level 1 or 2 cannot finish its puzzle.</p>
+  </section>
+  <section><h3>Back up progress</h3>
+    <p>Progress is saved in this browser. <span id="synced" hidden>It is also saved privately to your Claude account. </span>A backup code lets you move it to another device or bring it back later.</p>
+    <textarea id="code" rows="3" aria-label="Backup code" placeholder="Paste a backup code here to restore it"></textarea>
+    <div class="btns"><button class="alt" id="copy">Copy backup code</button><button class="alt" id="restore">Restore from code</button><button id="wipe">Erase all progress</button></div>
+    <p id="backNote" aria-live="polite"></p>
+    <p id="offline"></p>
+  </section>
+</main>
+
+<dialog id="result" aria-labelledby="rTitle">
+  <h2 id="rTitle"></h2>
+  <div id="rArt"></div>
+  <p id="rText"></p>
+  <button class="big" id="rPlace">Put pieces in the puzzle</button>
+  <button class="alt" id="again">Race again</button>
+  <button id="rHome">Choose something else</button>
+</dialog>
+<dialog id="quit" aria-labelledby="qTitle">
+  <h2 id="qTitle">Leave this race?</h2>
+  <p>You will not get a puzzle piece for it.</p>
+  <button class="big" id="stay">Keep racing</button>
+  <button id="exit">Leave</button>
+</dialog>
+
+<script src="problems.js"></script>
+<script src="multiply.js"></script>
+<script src="divide.js"></script>
+<script src="fractions.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+<script src="puzzles.js"></script>
+<script src="adults.js"></script>
+<script src="app.js"></script>
+<script>
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => S);
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+</script>
+</body>
+</html>
